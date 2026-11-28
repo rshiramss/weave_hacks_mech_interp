@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "dtype": "bfloat16",
+  "quantization": null,
+  "seed": 1337,
+  "layers": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    27
+  ],
+  "n_holdout": 50,
+  "n_pairs": 120,
+  "device": "cuda:0",
+  "cuda": true,
+  "started_unix": 1795907367.7833788,
+  "finished_unix": 1795909607.8509166,
+  "elapsed_sec": 2240.0675377845764,
+  "best_probe_layer": 27,
+  "steer_layer": 24
+}

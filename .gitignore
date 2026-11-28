@@ -51,10 +51,8 @@ data/probes/
 data/cache/
 data/probe_cache/
 registry_ground.json
-data/eval_holdout.jsonl
 data/raw_dataset.jsonl
 data/registry_clean.jsonl
-data/registry_train.jsonl
 data/registry_regen.jsonl
 data/activation_labels.jsonl
 data/quarantine/
@@ -63,3 +61,15 @@ data/*_probe_*.jsonl
 *.npy
 *.npz
 # (data/registry.json stays tracked — it's the catalog the code needs)
+
+# Interp verification: keep small JSON/CSV/PNG; ignore bulky dumps
+results/interp/pairs_raw.json
+*.pt
+*.bin
+*.safetensors
+*.gguf
+.venv/
+/tmp/
+
+# Allow committing the small synthetic holdout / pairs used for verification
+# (eval_holdout.jsonl, registry_train.jsonl, patch_pairs.jsonl, registry_synth.jsonl)

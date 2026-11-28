@@ -1,0 +1,67 @@
+[
+  {
+    "experiment": "baseline",
+    "metric": "tool_choice_accuracy",
+    "value": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "notes": "n=50"
+  },
+  {
+    "experiment": "probe_sweep",
+    "metric": "tool_recall@5_layer_27",
+    "value": 0.76,
+    "notes": "best layer by tool recall@5"
+  },
+  {
+    "experiment": "ablation",
+    "metric": "zero_delta_acc",
+    "value": -0.48,
+    "ci_low": 0.38,
+    "ci_high": 0.66,
+    "control_value": 0.0,
+    "notes": "layer=24; control=random direction"
+  },
+  {
+    "experiment": "ablation",
+    "metric": "zero_flip_rate",
+    "value": 0.48,
+    "control_value": 0.0,
+    "notes": "layer=24"
+  },
+  {
+    "experiment": "patching",
+    "metric": "best_layer_recovery",
+    "value": 0.7502413950753529,
+    "ci_low": 0.6674290992378886,
+    "ci_high": 0.8220371012105363,
+    "notes": "layer=27; n_pairs=120"
+  },
+  {
+    "experiment": "steering",
+    "metric": "probe_weight_toward_target@scale8",
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "control_value": "",
+    "notes": "layer=24; coherent=1.0"
+  },
+  {
+    "experiment": "steering",
+    "metric": "diff_means_toward_target@scale8",
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "control_value": "",
+    "notes": "layer=24; coherent=1.0"
+  },
+  {
+    "experiment": "steering",
+    "metric": "random_control_toward_target@scale8",
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "control_value": "",
+    "notes": "layer=24; coherent=1.0"
+  }
+]

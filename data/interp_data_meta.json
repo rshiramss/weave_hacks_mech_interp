@@ -1,0 +1,10 @@
+{
+  "seed": 1337,
+  "per_tool": 12,
+  "n_synth": 2400,
+  "n_train": 2345,
+  "n_holdout": 50,
+  "n_pairs": 120,
+  "holdout_queries_disjoint": true,
+  "note": "eval_holdout.jsonl was missing on main; synthesized from registry tool descriptions with fixed seed and leak-free query_text split (mirrors scripts/make_holdout.py)."
+}
