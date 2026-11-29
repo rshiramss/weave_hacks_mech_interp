@@ -1,0 +1,38 @@
+[
+  {
+    "experiment": "baseline",
+    "metric": "tool_choice_accuracy",
+    "value": 0.325,
+    "ci_low": 0.25,
+    "ci_high": 0.4,
+    "control_value": "",
+    "notes": "n=160 hard TEST; below 0.6\u20130.9 target (not 1.00)"
+  },
+  {
+    "experiment": "ablation",
+    "metric": "zero_flip_rate@L24",
+    "value": 0.53125,
+    "ci_low": 0.45625,
+    "ci_high": 0.60625,
+    "control_value": 0.0,
+    "notes": "zero \u0394acc=0.0187; mean_flip=0.3750; baseline_acc=0.3250"
+  },
+  {
+    "experiment": "patching",
+    "metric": "recovery_mean@L27",
+    "value": 0.7244889280684681,
+    "ci_low": 0.648803084701009,
+    "ci_high": 0.793894686219979,
+    "control_value": "",
+    "notes": "n_pairs=160; median@L27=1.0000; median@L24=0.7662; clipped_mean@L20=0.5981"
+  },
+  {
+    "experiment": "steering",
+    "metric": "toward_target_TEST",
+    "value": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "control_value": 0.0,
+    "notes": "cfg=diff_means L26 alpha=1.0; coherent=1.0; ld_shift=5.6938; random_coherent=0.8125"
+  }
+]

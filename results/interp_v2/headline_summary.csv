@@ -1,0 +1,5 @@
+experiment,metric,value,ci_low,ci_high,control_value,notes
+baseline,tool_choice_accuracy,0.325,0.25,0.4,,n=160 hard TEST; below 0.6–0.9 target (not 1.00)
+ablation,zero_flip_rate@L24,0.53125,0.45625,0.60625,0.0,zero Δacc=0.0187; mean_flip=0.3750; baseline_acc=0.3250
+patching,recovery_mean@L27,0.7244889280684681,0.648803084701009,0.793894686219979,,n_pairs=160; median@L27=1.0000; median@L24=0.7662; clipped_mean@L20=0.5981
+steering,toward_target_TEST,1.0,1.0,1.0,0.0,cfg=diff_means L26 alpha=1.0; coherent=1.0; ld_shift=5.6938; random_coherent=0.8125

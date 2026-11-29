@@ -13,6 +13,7 @@ from torch import nn
 @dataclass
 class HookHandle:
     handles: list = field(default_factory=list)
+    call_count: int = 0
 
     def remove(self) -> None:
         for h in self.handles:
@@ -35,7 +36,7 @@ def _pos_index(seq_len: int, p: int) -> int:
 
 
 class residual_zero_ablate_hook(AbstractContextManager):
-    """Zero the residual stream at ``positions`` for each layer."""
+    """Zero the residual stream at ``positions`` for each layer (None = all)."""
 
     def __init__(
         self,
@@ -51,10 +52,11 @@ class residual_zero_ablate_hook(AbstractContextManager):
 
     def __enter__(self) -> HookHandle:
         positions = self.positions
-        handles = []
+        handle = HookHandle()
 
         def make_hook():
             def hook(_module, _inp, output):
+                handle.call_count += 1
                 tensor = _as_tensor(output)
                 out = tensor.clone()
                 if positions is None:
@@ -67,9 +69,9 @@ class residual_zero_ablate_hook(AbstractContextManager):
             return hook
 
         for layer in self.layers:
-            handles.append(self.blocks[layer].register_forward_hook(make_hook()))
-        self._handle = HookHandle(handles=handles)
-        return self._handle
+            handle.handles.append(self.blocks[layer].register_forward_hook(make_hook()))
+        self._handle = handle
+        return handle
 
     def __exit__(self, *exc) -> None:
         if self._handle is not None:
@@ -95,10 +97,11 @@ class residual_mean_ablate_hook(AbstractContextManager):
     def __enter__(self) -> HookHandle:
         positions = self.positions
         means = self.layer_means
-        handles = []
+        handle = HookHandle()
 
         def make_hook(layer: int):
             def hook(_module, _inp, output):
+                handle.call_count += 1
                 tensor = _as_tensor(output)
                 out = tensor.clone()
                 mean = means[layer].to(device=out.device, dtype=out.dtype)
@@ -112,9 +115,11 @@ class residual_mean_ablate_hook(AbstractContextManager):
             return hook
 
         for layer in means:
-            handles.append(self.blocks[layer].register_forward_hook(make_hook(layer)))
-        self._handle = HookHandle(handles=handles)
-        return self._handle
+            handle.handles.append(
+                self.blocks[layer].register_forward_hook(make_hook(layer))
+            )
+        self._handle = handle
+        return handle
 
     def __exit__(self, *exc) -> None:
         if self._handle is not None:
@@ -146,10 +151,11 @@ class residual_ablate_hook(AbstractContextManager):
     def __enter__(self) -> HookHandle:
         directions = self.directions
         positions = self.positions
-        handles = []
+        handle = HookHandle()
 
         def make_hook():
             def hook(_module, _inp, output):
+                handle.call_count += 1
                 tensor = _as_tensor(output)
                 out = tensor.clone() if positions is not None else tensor
                 if positions is None:
@@ -172,9 +178,9 @@ class residual_ablate_hook(AbstractContextManager):
             return hook
 
         for layer in self.layers:
-            handles.append(self.blocks[layer].register_forward_hook(make_hook()))
-        self._handle = HookHandle(handles=handles)
-        return self._handle
+            handle.handles.append(self.blocks[layer].register_forward_hook(make_hook()))
+        self._handle = handle
+        return handle
 
     def __exit__(self, *exc) -> None:
         if self._handle is not None:
@@ -193,7 +199,6 @@ class residual_patch_hook(AbstractContextManager):
         clean_activation: torch.Tensor,
         positions: Sequence[int] | None = (-1,),
     ) -> None:
-        """``clean_activation`` shape [D] or [B, D] for the final prompt token."""
         self.blocks = blocks
         self.layer = int(layer)
         self.clean = clean_activation
@@ -203,24 +208,27 @@ class residual_patch_hook(AbstractContextManager):
     def __enter__(self) -> HookHandle:
         clean = self.clean
         positions = self.positions
+        handle = HookHandle()
 
         def hook(_module, _inp, output):
+            handle.call_count += 1
             tensor = _as_tensor(output)
             out = tensor.clone()
             src = clean.to(device=out.device, dtype=out.dtype)
             if src.ndim == 1:
                 src = src.unsqueeze(0)
             if positions is None:
-                out[:] = src.unsqueeze(1) if src.ndim == 2 and out.ndim == 3 else src
+                # Broadcast last-token clean act across all positions
+                out[:] = src.unsqueeze(1) if out.ndim == 3 else src
             else:
                 for p in positions:
                     idx = _pos_index(out.shape[1], p)
                     out[:, idx, :] = src
             return _repack(output, out)
 
-        h = self.blocks[self.layer].register_forward_hook(hook)
-        self._handle = HookHandle(handles=[h])
-        return self._handle
+        handle.handles.append(self.blocks[self.layer].register_forward_hook(hook))
+        self._handle = handle
+        return handle
 
     def __exit__(self, *exc) -> None:
         if self._handle is not None:
@@ -229,7 +237,11 @@ class residual_patch_hook(AbstractContextManager):
 
 
 class residual_steer_hook(AbstractContextManager):
-    """Add ``scale * direction`` into the residual at layer/positions."""
+    """Add ``scale * direction`` into the residual.
+
+    ``positions=None`` steers **every** token in the current forward (all prompt
+    tokens on prefill; the single new token on each KV-cache decode step).
+    """
 
     def __init__(
         self,
@@ -238,7 +250,7 @@ class residual_steer_hook(AbstractContextManager):
         layer: int,
         direction: torch.Tensor,
         scale: float = 1.0,
-        positions: Sequence[int] | None = (-1,),
+        positions: Sequence[int] | None = None,
     ) -> None:
         self.blocks = blocks
         self.layer = int(layer)
@@ -251,8 +263,10 @@ class residual_steer_hook(AbstractContextManager):
         direction = self.direction
         scale = self.scale
         positions = self.positions
+        handle = HookHandle()
 
         def hook(_module, _inp, output):
+            handle.call_count += 1
             tensor = _as_tensor(output)
             add = (scale * direction).to(device=tensor.device, dtype=tensor.dtype)
             if positions is None:
@@ -264,9 +278,9 @@ class residual_steer_hook(AbstractContextManager):
                     out[:, idx, :] = out[:, idx, :] + add
             return _repack(output, out)
 
-        h = self.blocks[self.layer].register_forward_hook(hook)
-        self._handle = HookHandle(handles=[h])
-        return self._handle
+        handle.handles.append(self.blocks[self.layer].register_forward_hook(hook))
+        self._handle = handle
+        return handle
 
     def __exit__(self, *exc) -> None:
         if self._handle is not None:

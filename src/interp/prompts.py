@@ -16,11 +16,14 @@ TOOL_CHOICE_SYSTEM = (
 def build_tool_choice_prompt(
     query_text: str,
     candidates: list[dict[str, str]],
+    *,
+    include_descriptions: bool = False,
 ) -> str:
     """Build a raw (no chat template) forced-choice prompt ending at tool answer.
 
-    Uses the same raw-text contract as probe extraction so interventions land on
-    comparable last-token residual states. Candidates are ``{tool_id, name, description}``.
+    By default lists ``tool_id`` + short name only (no descriptions) so the catalog
+    itself does not restate the gold capability. Set ``include_descriptions=True``
+    for the v1 leaky format.
     """
     lines = [
         TOOL_CHOICE_SYSTEM,
@@ -30,7 +33,10 @@ def build_tool_choice_prompt(
         "Tools:",
     ]
     for c in candidates:
-        lines.append(f"- {c['tool_id']}: {c['name']} — {c['description']}")
+        if include_descriptions and c.get("description"):
+            lines.append(f"- {c['tool_id']}: {c['name']} — {c['description']}")
+        else:
+            lines.append(f"- {c['tool_id']}: {c.get('name', c['tool_id'])}")
     lines.append("")
     lines.append("tool_id:")
     return "\n".join(lines)

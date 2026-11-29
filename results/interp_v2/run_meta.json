@@ -1,0 +1,29 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "dtype": "bfloat16",
+  "seed": 1337,
+  "layers": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    27
+  ],
+  "n_test": 160,
+  "n_dev": 120,
+  "n_pairs_test": 160,
+  "elapsed_sec": 12096.602829933167,
+  "sanity_ok": true,
+  "chosen_steering": {
+    "vector": "diff_means",
+    "layer": 26,
+    "alpha": 1.0,
+    "residual_norm": 399.9771728515625,
+    "scale": 399.9771728515625,
+    "target_tool": "build_event_timeline",
+    "away_tool": "search_auth_logs"
+  }
+}

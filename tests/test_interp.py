@@ -93,7 +93,7 @@ def test_zero_scale_steering_unmodified(tiny_model, registry):
     direction = torch.randn(model.config.hidden_size)
     direction = direction / direction.norm()
     with residual_steer_hook(
-        blocks, layer=0, direction=direction, scale=0.0, positions=(-1,)
+        blocks, layer=0, direction=direction, scale=0.0, positions=None
     ):
         steered_pred, steered_raw = greedy_tool_choice(model, tok, prompt, valid=valid)
     assert steered_raw == base_raw
@@ -161,3 +161,52 @@ def test_patch_at_prompt_index_changes_continuation_logits(tiny_model):
     ):
         patched = tool_sequence_logprob(model, tok, prompt, "search_auth_logs")
     assert abs(patched - base) > 1e-3
+
+
+def test_steer_hook_fires_during_kv_decode(tiny_model):
+    """positions=None must fire on prefill and each decode step (KV-cache generate)."""
+    from src.interp.steering import count_steer_hook_calls_during_generate
+
+    model, tok = tiny_model
+    out = count_steer_hook_calls_during_generate(
+        model, tok, "tool_id:\n", layer=0, max_new_tokens=6
+    )
+    assert out["hook_calls"] >= 2, out
+
+
+def test_large_random_steering_changes_output(tiny_model, registry):
+    """A huge random residual add must change greedy decode (hook applied)."""
+    from src.interp.steering import large_random_breaks_coherence, mean_residual_norm
+
+    model, tok = tiny_model
+    tool = registry["tools"][0]
+    other = registry["tools"][1]
+    prompt = build_tool_choice_prompt(
+        "weird login activity on prod-bastion-01",
+        [
+            {"tool_id": tool["tool_id"], "name": tool["name"]},
+            {"tool_id": other["tool_id"], "name": other["name"]},
+        ],
+    )
+    valid = {tool["tool_id"], other["tool_id"]}
+    rnorm = mean_residual_norm(model, tok, [prompt], layer=0, max_n=1)
+    out = large_random_breaks_coherence(
+        model, tok, prompt, valid, layer=0, residual_norm=rnorm, multiplier=5.0, seed=0
+    )
+    assert out["broke_coherence"] or out["steered_raw"] != out["base_raw"], out
+
+
+def test_scale_zero_logits_identical(tiny_model):
+    from src.interp.steering import scale_zero_identical_logits
+
+    model, tok = tiny_model
+    assert scale_zero_identical_logits(model, tok, "tool_id:\n", layer=0)
+
+
+def test_dev_test_family_disjoint(registry):
+    from src.interp.data_v2 import synthesize_hard_queries, split_dev_test
+
+    rows = synthesize_hard_queries(registry, per_scenario=4, seed=1)
+    train, dev, test = split_dev_test(rows, seed=1, n_test=40, n_dev=30)
+    assert {r["family"] for r in test}.isdisjoint({r["family"] for r in dev})
+    assert {r["query_text"] for r in test}.isdisjoint({r["query_text"] for r in train})

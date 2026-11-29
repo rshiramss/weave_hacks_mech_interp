@@ -24,7 +24,14 @@ from src.interp.prompts import (
 
 
 def candidates_for_row(registry: dict, row: dict, k: int = 5) -> list[dict]:
-    """Gold tool + up to k-1 same-agent distractors (sorted for determinism)."""
+    """Gold tool + distractors. Prefer row['candidate_tools'] when present (hard set)."""
+    if row.get("candidate_tools"):
+        ids = list(row["candidate_tools"])[:k]
+        if row["tool_id"] not in ids:
+            ids = [row["tool_id"]] + [t for t in ids if t != row["tool_id"]]
+            ids = ids[:k]
+        return [registry_tool_entry(registry, tid) for tid in ids]
+
     agent = row["agent_id"]
     gold = row["tool_id"]
     same = sorted(

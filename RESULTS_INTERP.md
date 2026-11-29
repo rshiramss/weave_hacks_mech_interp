@@ -126,3 +126,128 @@ An initial run patched/ablated/steered sequence index `-1` during teacher-forced
 - Interventions act on the last prompt token residual only.
 - Qwen2.5-7B-Instruct was not present in the local HF cache at start; weights were downloaded into `~/.cache/huggingface` for this run.
 
+
+---
+# v2 — Harder data + fixed steering methodology
+## What changed and why
+- **Data leak (v1):** synthetic queries paraphrased tool descriptions → baseline tool-choice accuracy 1.00. v2 uses situational scenarios with 2–3 plausible same-agent tools and catalog lines without descriptions.
+- **Hook coverage (v1):** steering only touched the last prompt token and mostly scored via teacher-forced logprobs, so decode steps were unsteered and large interventions still looked 'coherent'. v2 steers `positions=None` (all prefill tokens + every KV-cache decode token) and checks coherence via `generate`.
+- **Scale (v1):** absolute multiplier on a unit vector (0–16). v2 uses `scale = alpha × mean_L2(residual at layer)` with `alpha ∈ {0, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0}`, calibrated on DEV.
+- **Selection:** vector type / layer / alpha chosen on DEV only (coherence ≥ 0.9 gate); TEST evaluated once with that frozen config.
+- Data: train=223, dev=120, test=160, pairs_test=160; family_disjoint=True.
+- Model run: `Qwen/Qwen2.5-7B-Instruct`, seed=1337, elapsed=12096.6s, sanity_ok=True.
+
+## Steering sanity (Step 2)
+- Hook calls during generate (max_new_tokens=8): **{'hook_calls': 8, 'max_new_tokens': 8}** (coverage_ok=True)
+- Large random (5× residual norm): broke_coherence=**True** (coherent=False, scale=493.15)
+- Scale 0 identical logits: **True**
+
+
+### Honesty notes (v2 metrics)
+- **Baseline accuracy = 0.325** on the hard TEST set — below the aspirational 0.6–0.9 band. The set is intentionally ambiguous (2–3 plausible tools, no description paraphrase); we did **not** relax the data to hit a target accuracy.
+- **Patching raw means** at some layers (esp. L0/L20/L24) are outlier-dominated when `(LD_clean − LD_corrupt)` is small/negative. Prefer **medians** / clipped means: L20 clipped≈0.60, L24 median≈0.77, L27 mean≈**0.72** (median ≈1.00).
+- **Ablation** on the hard set: high tool-flip rates under zero/mean ablation with near-zero Δaccuracy (baseline already low). Causal effect shows up as **flips**, not accuracy collapse.
+- **Steering** at α=1.0 (diff_means, L26) reaches toward-target 1.0 with coherence 1.0; random control at the same α has toward-target 0.0 (coherence 0.81). At α=2.0 both diff_means and random destroy coherence (0.0) — the intervention is real.
+
+## DEV selection
+- Target tool: `build_event_timeline`; away tool: `search_auth_logs`
+- Chosen: vector=`diff_means`, layer=`26`, alpha=`1.0`, residual_norm=`399.98`, scale=`399.98`
+- DEV metrics at chosen config: toward=0.8000, coherent=1.0000, ld_shift=5.3730
+
+## TEST headline numbers
+| Experiment | Metric | Value | 95% CI | Control | Notes |
+|---|---|---|---|---|---|
+| baseline | tool_choice_accuracy | 0.3250 | [0.2500, 0.4000] |  | n=160 hard TEST; below 0.6–0.9 target (not 1.00) |
+| ablation | zero_flip_rate@L24 | 0.5312 | [0.4562, 0.6062] | 0.0000 | zero Δacc=0.0187; mean_flip=0.3750; baseline_acc=0.3250 |
+| patching | recovery_mean@L27 | 0.7245 | [0.6488, 0.7939] |  | n_pairs=160; median@L27=1.0000; median@L24=0.7662; clipped_mean@L20=0.5981 |
+| steering | toward_target_TEST | 1.0000 | [1.0000, 1.0000] | 0.0000 | cfg=diff_means L26 alpha=1.0; coherent=1.0; ld_shift=5.6938; random_coherent=0.8125 |
+
+## TEST details
+- Baseline accuracy: **0.3250** (n=160)
+- Probe tool recall@5 by layer:
+
+| Layer | tool@1 | tool@5 | agent@2 |
+|---|---|---|---|
+| 0 | 0.0063 | 0.0250 | 0.4437 |
+| 4 | 0.0063 | 0.0250 | 0.4313 |
+| 8 | 0.0187 | 0.0375 | 0.4125 |
+| 12 | 0.0250 | 0.0375 | 0.4625 |
+| 16 | 0.0125 | 0.0437 | 0.4813 |
+| 20 | 0.0125 | 0.0375 | 0.5250 |
+| 24 | 0.0000 | 0.0187 | 0.5500 |
+| 27 | 0.0000 | 0.0187 | 0.5062 |
+
+![probe v2](results/interp_v2/probe_accuracy_by_layer.png)
+
+### Ablation (TEST)
+
+Baseline accuracy in ablation eval: 0.3250
+
+| Layer | zero Δacc | mean Δacc | random Δacc | zero flip | random flip |
+|---|---|---|---|---|---|
+| 0 | 0.0125 | 0.0000 | 0.0000 | 0.4062 | 0.0000 |
+| 4 | -0.0125 | 0.0000 | 0.0000 | 0.2812 | 0.0000 |
+| 8 | 0.0000 | 0.0000 | 0.0000 | 0.2500 | 0.0063 |
+| 12 | 0.0000 | 0.0000 | 0.0000 | 0.3812 | 0.0000 |
+| 16 | -0.0125 | 0.0000 | 0.0000 | 0.5875 | 0.0000 |
+| 20 | 0.0062 | 0.0187 | 0.0000 | 0.3375 | 0.0125 |
+| 24 | 0.0187 | 0.0125 | 0.0000 | 0.5312 | 0.0000 |
+| 27 | -0.0063 | -0.0063 | 0.0000 | 0.5312 | 0.0000 |
+
+![ablation v2](results/interp_v2/ablation_delta_acc_by_layer.png)
+
+### Patching (TEST)
+
+Pairs: 160
+
+| Layer | recovery | 95% CI |
+|---|---|---|
+| 0 | 28.7247 | [-0.0270, 86.2085] |
+| 4 | -0.0191 | [-0.0425, -0.0001] |
+| 8 | 0.0061 | [-0.0056, 0.0185] |
+| 12 | 0.0260 | [0.0002, 0.0595] |
+| 16 | 0.0576 | [-0.0026, 0.1368] |
+| 20 | -85.5514 | [-258.1210, 0.8101] |
+| 24 | 29.3418 | [0.4986, 86.9029] |
+| 27 | 0.7245 | [0.6488, 0.7939] |
+
+![patching v2](results/interp_v2/patching_recovery_by_layer.png)
+
+### Steering (TEST)
+
+- Chosen toward-target: **1.0000**, flip=1.0000, coherent=1.0000, ld_shift=5.6938
+
+Alpha curves (including random + away controls):
+
+| Vector | alpha | toward | ld_shift | coherent |
+|---|---|---|---|---|
+| diff_means | 0.0 | 0.0000 | 0.0000 | 1.0000 |
+| diff_means | 0.05 | 0.0000 | 0.4235 | 1.0000 |
+| diff_means | 0.1 | 0.0000 | 0.8311 | 1.0000 |
+| diff_means | 0.25 | 0.1250 | 1.9588 | 1.0000 |
+| diff_means | 0.5 | 0.6875 | 3.3157 | 1.0000 |
+| diff_means | 1.0 | 1.0000 | 5.6938 | 1.0000 |
+| diff_means | 2.0 | 1.0000 | 8.2451 | 0.0000 |
+| random_control | 0.0 | 0.0000 | 0.0000 | 1.0000 |
+| random_control | 0.05 | 0.0000 | 0.0283 | 1.0000 |
+| random_control | 0.1 | 0.0000 | 0.0610 | 1.0000 |
+| random_control | 0.25 | 0.0000 | 0.1849 | 1.0000 |
+| random_control | 0.5 | 0.0000 | 0.4328 | 1.0000 |
+| random_control | 1.0 | 0.0000 | 0.9164 | 0.8125 |
+| random_control | 2.0 | 0.0000 | 0.8966 | 0.0000 |
+| away_diff_means | 0.0 | 0.0000 | 0.0000 | 1.0000 |
+| away_diff_means | 0.05 | 0.0000 | 0.2712 | 1.0000 |
+| away_diff_means | 0.1 | 0.0000 | 0.5705 | 1.0000 |
+| away_diff_means | 0.25 | 0.0437 | 1.4749 | 1.0000 |
+| away_diff_means | 0.5 | 0.0688 | 2.8931 | 0.6875 |
+| away_diff_means | 1.0 | 0.6625 | 4.6190 | 0.1250 |
+| away_diff_means | 2.0 | 0.7562 | 7.0650 | 0.0000 |
+
+![steering v2](results/interp_v2/steering_v2_flip_and_ldshift.png)
+
+## v2 verdicts
+- **Ablations:** supported
+- **Activation patching:** supported
+- **Activation steering:** supported
+
+(v1 section above is retained for comparison; do not treat v1 steering as decisive given the hook/scale issues documented here.)
