@@ -1,0 +1,9 @@
+experiment,metric,value,ci_low,ci_high,control_value,notes
+baseline,tool_choice_accuracy,1.0,1.0,1.0,,n=50
+probe_sweep,tool_recall@5_layer_27,0.76,,,,best layer by tool recall@5
+ablation,zero_delta_acc,-0.48,0.38,0.66,0.0,layer=24; control=random direction
+ablation,zero_flip_rate,0.48,,,0.0,layer=24
+patching,best_layer_recovery,0.7502413950753529,0.6674290992378886,0.8220371012105363,,layer=27; n_pairs=120
+steering,probe_weight_toward_target@scale8,0.0,0.0,0.0,,layer=24; coherent=1.0
+steering,diff_means_toward_target@scale8,0.0,0.0,0.0,,layer=24; coherent=1.0
+steering,random_control_toward_target@scale8,0.0,0.0,0.0,,layer=24; coherent=1.0

@@ -1,0 +1,669 @@
+{
+  "baseline_accuracy": 0.325,
+  "baseline_accuracy_ci": {
+    "mean": 0.325,
+    "ci_low": 0.25,
+    "ci_high": 0.4,
+    "n": 160,
+    "std": 0.46984541817616143
+  },
+  "n": 160,
+  "layers": {
+    "0": {
+      "zero": {
+        "accuracy": 0.3375,
+        "accuracy_ci": {
+          "mean": 0.3375,
+          "ci_low": 0.2625,
+          "ci_high": 0.40640624999999914,
+          "n": 160,
+          "std": 0.47434164902525694
+        },
+        "flip_rate": 0.40625,
+        "flip_rate_ci": {
+          "mean": 0.40625,
+          "ci_low": 0.33125,
+          "ci_high": 0.48125,
+          "n": 160,
+          "std": 0.4926743218611902
+        },
+        "flip_from_correct": 0.125,
+        "delta_acc": 0.012500000000000011
+      },
+      "mean": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0125,
+        "flip_rate_ci": {
+          "mean": 0.0125,
+          "ci_low": 0.0,
+          "ci_high": 0.03125,
+          "n": 160,
+          "std": 0.11145126131093691
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      },
+      "direction": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "4": {
+      "zero": {
+        "accuracy": 0.3125,
+        "accuracy_ci": {
+          "mean": 0.3125,
+          "ci_low": 0.24375,
+          "ci_high": 0.3875,
+          "n": 160,
+          "std": 0.4649677070006681
+        },
+        "flip_rate": 0.28125,
+        "flip_rate_ci": {
+          "mean": 0.28125,
+          "ci_low": 0.2125,
+          "ci_high": 0.35625,
+          "n": 160,
+          "std": 0.45102085464061936
+        },
+        "flip_from_correct": 0.09375,
+        "delta_acc": -0.012500000000000011
+      },
+      "mean": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0125,
+        "flip_rate_ci": {
+          "mean": 0.0125,
+          "ci_low": 0.0,
+          "ci_high": 0.03125,
+          "n": 160,
+          "std": 0.11145126131093691
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      },
+      "direction": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "8": {
+      "zero": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.39375,
+          "n": 160,
+          "std": 0.4698454181761615
+        },
+        "flip_rate": 0.25,
+        "flip_rate_ci": {
+          "mean": 0.25,
+          "ci_low": 0.1875,
+          "ci_high": 0.31875,
+          "n": 160,
+          "std": 0.4343722427630694
+        },
+        "flip_from_correct": 0.0875,
+        "delta_acc": 0.0
+      },
+      "mean": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25625,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.01875,
+        "flip_rate_ci": {
+          "mean": 0.01875,
+          "ci_low": 0.0,
+          "ci_high": 0.04375,
+          "n": 160,
+          "std": 0.13606671504595172
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.0
+      },
+      "direction": {
+        "accuracy": 0.33125,
+        "accuracy_ci": {
+          "mean": 0.33125,
+          "ci_low": 0.25625,
+          "ci_high": 0.40625,
+          "n": 160,
+          "std": 0.4721405158071764
+        },
+        "flip_rate": 0.01875,
+        "flip_rate_ci": {
+          "mean": 0.01875,
+          "ci_low": 0.0,
+          "ci_high": 0.0375,
+          "n": 160,
+          "std": 0.13606671504595175
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.006249999999999978
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.00625,
+        "flip_rate_ci": {
+          "mean": 0.00625,
+          "ci_low": 0.0,
+          "ci_high": 0.01875,
+          "n": 160,
+          "std": 0.07905694150420947
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "12": {
+      "zero": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25625,
+          "ci_high": 0.39375,
+          "n": 160,
+          "std": 0.46984541817616154
+        },
+        "flip_rate": 0.38125,
+        "flip_rate_ci": {
+          "mean": 0.38125,
+          "ci_low": 0.30625,
+          "ci_high": 0.45625,
+          "n": 160,
+          "std": 0.48721871420512797
+        },
+        "flip_from_correct": 0.125,
+        "delta_acc": 0.0
+      },
+      "mean": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.39375,
+          "n": 160,
+          "std": 0.4698454181761615
+        },
+        "flip_rate": 0.01875,
+        "flip_rate_ci": {
+          "mean": 0.01875,
+          "ci_low": 0.0,
+          "ci_high": 0.04375,
+          "n": 160,
+          "std": 0.13606671504595175
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.0
+      },
+      "direction": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "16": {
+      "zero": {
+        "accuracy": 0.3125,
+        "accuracy_ci": {
+          "mean": 0.3125,
+          "ci_low": 0.24375,
+          "ci_high": 0.3875,
+          "n": 160,
+          "std": 0.4649677070006681
+        },
+        "flip_rate": 0.5875,
+        "flip_rate_ci": {
+          "mean": 0.5875,
+          "ci_low": 0.50625,
+          "ci_high": 0.66875,
+          "n": 160,
+          "std": 0.4938298538244746
+        },
+        "flip_from_correct": 0.20625,
+        "delta_acc": -0.012500000000000011
+      },
+      "mean": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25625,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.025,
+        "flip_rate_ci": {
+          "mean": 0.025,
+          "ci_low": 0.00625,
+          "ci_high": 0.05,
+          "n": 160,
+          "std": 0.15661513939205382
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.0
+      },
+      "direction": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25625,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.025,
+        "flip_rate_ci": {
+          "mean": 0.025,
+          "ci_low": 0.00625,
+          "ci_high": 0.05,
+          "n": 160,
+          "std": 0.15661513939205382
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.0
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "20": {
+      "zero": {
+        "accuracy": 0.33125,
+        "accuracy_ci": {
+          "mean": 0.33125,
+          "ci_low": 0.25625,
+          "ci_high": 0.40625,
+          "n": 160,
+          "std": 0.4721405158071764
+        },
+        "flip_rate": 0.3375,
+        "flip_rate_ci": {
+          "mean": 0.3375,
+          "ci_low": 0.26859375,
+          "ci_high": 0.4125,
+          "n": 160,
+          "std": 0.47434164902525694
+        },
+        "flip_from_correct": 0.1125,
+        "delta_acc": 0.006249999999999978
+      },
+      "mean": {
+        "accuracy": 0.34375,
+        "accuracy_ci": {
+          "mean": 0.34375,
+          "ci_low": 0.26875,
+          "ci_high": 0.41875,
+          "n": 160,
+          "std": 0.4764501201396974
+        },
+        "flip_rate": 0.2,
+        "flip_rate_ci": {
+          "mean": 0.2,
+          "ci_low": 0.1375,
+          "ci_high": 0.2625,
+          "n": 160,
+          "std": 0.4012558900604154
+        },
+        "flip_from_correct": 0.05625,
+        "delta_acc": 0.01874999999999999
+      },
+      "direction": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.39375,
+          "n": 160,
+          "std": 0.4698454181761615
+        },
+        "flip_rate": 0.01875,
+        "flip_rate_ci": {
+          "mean": 0.01875,
+          "ci_low": 0.0,
+          "ci_high": 0.04375,
+          "n": 160,
+          "std": 0.13606671504595175
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.0
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0125,
+        "flip_rate_ci": {
+          "mean": 0.0125,
+          "ci_low": 0.0,
+          "ci_high": 0.03125,
+          "n": 160,
+          "std": 0.1114512613109369
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "24": {
+      "zero": {
+        "accuracy": 0.34375,
+        "accuracy_ci": {
+          "mean": 0.34375,
+          "ci_low": 0.26875,
+          "ci_high": 0.41875,
+          "n": 160,
+          "std": 0.4764501201396974
+        },
+        "flip_rate": 0.53125,
+        "flip_rate_ci": {
+          "mean": 0.53125,
+          "ci_low": 0.45625,
+          "ci_high": 0.60625,
+          "n": 160,
+          "std": 0.500589275396017
+        },
+        "flip_from_correct": 0.175,
+        "delta_acc": 0.01874999999999999
+      },
+      "mean": {
+        "accuracy": 0.3375,
+        "accuracy_ci": {
+          "mean": 0.3375,
+          "ci_low": 0.2625,
+          "ci_high": 0.4125,
+          "n": 160,
+          "std": 0.47434164902525694
+        },
+        "flip_rate": 0.375,
+        "flip_rate_ci": {
+          "mean": 0.375,
+          "ci_low": 0.29375,
+          "ci_high": 0.45625,
+          "n": 160,
+          "std": 0.4856429311786321
+        },
+        "flip_from_correct": 0.11875,
+        "delta_acc": 0.012500000000000011
+      },
+      "direction": {
+        "accuracy": 0.33125,
+        "accuracy_ci": {
+          "mean": 0.33125,
+          "ci_low": 0.25625,
+          "ci_high": 0.40625,
+          "n": 160,
+          "std": 0.4721405158071764
+        },
+        "flip_rate": 0.025,
+        "flip_rate_ci": {
+          "mean": 0.025,
+          "ci_low": 0.00625,
+          "ci_high": 0.05,
+          "n": 160,
+          "std": 0.15661513939205382
+        },
+        "flip_from_correct": 0.00625,
+        "delta_acc": 0.006249999999999978
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    },
+    "27": {
+      "zero": {
+        "accuracy": 0.31875,
+        "accuracy_ci": {
+          "mean": 0.31875,
+          "ci_low": 0.24375,
+          "ci_high": 0.3875,
+          "n": 160,
+          "std": 0.46745497210255044
+        },
+        "flip_rate": 0.53125,
+        "flip_rate_ci": {
+          "mean": 0.53125,
+          "ci_low": 0.45,
+          "ci_high": 0.6125,
+          "n": 160,
+          "std": 0.500589275396017
+        },
+        "flip_from_correct": 0.1875,
+        "delta_acc": -0.006250000000000033
+      },
+      "mean": {
+        "accuracy": 0.31875,
+        "accuracy_ci": {
+          "mean": 0.31875,
+          "ci_low": 0.25,
+          "ci_high": 0.3875,
+          "n": 160,
+          "std": 0.46745497210255044
+        },
+        "flip_rate": 0.7125,
+        "flip_rate_ci": {
+          "mean": 0.7125,
+          "ci_low": 0.64375,
+          "ci_high": 0.78125,
+          "n": 160,
+          "std": 0.4540177039187988
+        },
+        "flip_from_correct": 0.2375,
+        "delta_acc": -0.006250000000000033
+      },
+      "direction": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25625,
+          "ci_high": 0.39375,
+          "n": 160,
+          "std": 0.4698454181761615
+        },
+        "flip_rate": 0.1,
+        "flip_rate_ci": {
+          "mean": 0.1,
+          "ci_low": 0.05625,
+          "ci_high": 0.15,
+          "n": 160,
+          "std": 0.3009419175453115
+        },
+        "flip_from_correct": 0.03125,
+        "delta_acc": 0.0
+      },
+      "random_control": {
+        "accuracy": 0.325,
+        "accuracy_ci": {
+          "mean": 0.325,
+          "ci_low": 0.25,
+          "ci_high": 0.4,
+          "n": 160,
+          "std": 0.46984541817616143
+        },
+        "flip_rate": 0.0,
+        "flip_rate_ci": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 160,
+          "std": 0.0
+        },
+        "flip_from_correct": 0.0,
+        "delta_acc": 0.0
+      }
+    }
+  }
+}

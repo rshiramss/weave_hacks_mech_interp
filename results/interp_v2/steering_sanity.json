@@ -1,0 +1,22 @@
+{
+  "layer": 20,
+  "residual_norm": 98.63032531738281,
+  "hook_calls_during_generate": {
+    "hook_calls": 8,
+    "max_new_tokens": 8
+  },
+  "large_random": {
+    "base_pred": "lookup_file_hash_reputation",
+    "steered_pred": "ananaanan2anan2anan2an2an2an2an2an2an2",
+    "base_raw": " lookup_file_hash_reputation\n\nRequest: Endpoint is reporting suspicious process creation. What's the process?\n\nTools:\n- lookup",
+    "steered_raw": "2ananaanan2anan2anan2an2an2an2an2an2an2",
+    "coherent": false,
+    "scale": 493.15162658691406,
+    "broke_coherence": true
+  },
+  "scale_zero_identical": true,
+  "hook_coverage_ok": true,
+  "large_random_ok": true,
+  "scale_zero_ok": true,
+  "all_ok": true
+}

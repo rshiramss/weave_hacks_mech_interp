@@ -1,0 +1,39 @@
+{
+  "seed": 1337,
+  "n_synth": 384,
+  "n_train": 223,
+  "n_dev": 120,
+  "n_test": 160,
+  "n_pairs_test": 160,
+  "n_pairs_dev": 80,
+  "dev_families": [
+    "bec",
+    "campaign_mail",
+    "dns_tunnel",
+    "domain_check",
+    "fw_deny",
+    "hash_check",
+    "odd_login",
+    "pcap",
+    "spoof",
+    "timeline"
+  ],
+  "test_families": [
+    "attach",
+    "attck_map",
+    "beacon",
+    "bulk_iocs",
+    "cloud_api",
+    "dmarc",
+    "host_noise",
+    "ip_check",
+    "lateral",
+    "macro",
+    "packer",
+    "sandbox_file",
+    "strings",
+    "url_detonate"
+  ],
+  "family_disjoint": true,
+  "note": "v2 hard scenarios: natural requests without paraphrasing tool descriptions; DEV/TEST split by scenario family (no template overlap)."
+}

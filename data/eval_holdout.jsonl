@@ -1,0 +1,50 @@
+{"query_text": "Please recall or remove a delivered phishing email. Indicator: url http://phish.test/reset.", "agent_id": "email_security", "tool_id": "recall_delivered_email"}
+{"query_text": "Please extract attachments from a message. Indicator: url https://paste.example/raw/1.", "agent_id": "email_security", "tool_id": "extract_email_attachments"}
+{"query_text": "Urgent: detect fraudulent invoice or payment requests involving jumpbox-2 before we escalate.", "agent_id": "email_security", "tool_id": "detect_invoice_fraud"}
+{"query_text": "Can you detect display-name or From spoofing in a message for url https://mail.corp/owa? Seeing odd activity.", "agent_id": "email_security", "tool_id": "detect_sender_spoofing"}
+{"query_text": "Can you retrieve prior email history for a sender for url https://cdn.example/pkg.exe? Seeing odd activity.", "agent_id": "email_security", "tool_id": "lookup_sender_history"}
+{"query_text": "Need to detect a credential-phishing landing page related to prod-bastion-01 \u2014 triage this please.", "agent_id": "email_security", "tool_id": "detect_credential_harvest_page"}
+{"query_text": "Quick check \u2014 check DMARC alignment and policy for a sender on jumpbox-2.", "agent_id": "email_security", "tool_id": "check_dmarc_alignment"}
+{"query_text": "Can you score the reputation of the sender domain for domain login.company-sso.io? Seeing odd activity.", "agent_id": "email_security", "tool_id": "lookup_sender_domain_reputation"}
+{"query_text": "Need to detect a Reply-To versus From mismatch related to db-primary \u2014 triage this please.", "agent_id": "email_security", "tool_id": "analyze_reply_to_mismatch"}
+{"query_text": "Please count org recipients of a phishing campaign. Indicator: ip 10.4.2.88.", "agent_id": "email_security", "tool_id": "count_campaign_recipients"}
+{"query_text": "Need to get the business criticality rating for an asset related to jumpbox-2 \u2014 triage this please.", "agent_id": "log_search", "tool_id": "lookup_asset_criticality"}
+{"query_text": "Can you detect missing-log intervals for a source for host k8s-node-14? Seeing odd activity.", "agent_id": "log_search", "tool_id": "search_log_gaps"}
+{"query_text": "Analyst request: retrieve DNS resolution log entries from the SIEM focusing on 172.16.9.3.", "agent_id": "log_search", "tool_id": "search_dns_query_logs"}
+{"query_text": "Quick check \u2014 flag abnormal log volume from a source on prod-bastion-01.", "agent_id": "log_search", "tool_id": "detect_log_volume_spike"}
+{"query_text": "Need to audit non-interactive service account logins related to admin-ops \u2014 triage this please.", "agent_id": "log_search", "tool_id": "search_service_account_usage"}
+{"query_text": "Can you check log availability and retention for a time range for host db-primary? Seeing odd activity.", "agent_id": "log_search", "tool_id": "query_log_retention"}
+{"query_text": "Please retrieve failed authentication attempts by user or host. Indicator: user admin-ops.", "agent_id": "log_search", "tool_id": "search_failed_logins"}
+{"query_text": "Can you query account activity outside business hours for host db-primary? Seeing odd activity.", "agent_id": "log_search", "tool_id": "search_off_hours_activity"}
+{"query_text": "Need to find logins from previously unseen devices related to admin-ops \u2014 triage this please.", "agent_id": "log_search", "tool_id": "search_new_device_logins"}
+{"query_text": "Urgent: query file and object access audit log entries involving cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc before we escalate.", "agent_id": "log_search", "tool_id": "search_file_access_logs"}
+{"query_text": "Please generate a YARA or Sigma rule from a sample. Indicator: host db-primary.", "agent_id": "malware_analysis", "tool_id": "generate_detection_signature"}
+{"query_text": "Can you identify the packer or protector used on a binary for host web-03? Seeing odd activity.", "agent_id": "malware_analysis", "tool_id": "identify_packer"}
+{"query_text": "Can you detonate a URL to capture the delivered payload for url https://cdn.example/pkg.exe? Seeing odd activity.", "agent_id": "malware_analysis", "tool_id": "detonate_url_in_sandbox"}
+{"query_text": "Analyst request: trace Windows API calls during detonation focusing on prod-bastion-01.", "agent_id": "malware_analysis", "tool_id": "trace_api_calls"}
+{"query_text": "Can you detect anti-VM and anti-debug techniques in a sample for host web-03? Seeing odd activity.", "agent_id": "malware_analysis", "tool_id": "detect_anti_analysis"}
+{"query_text": "Can you extract and analyze Office document macros for host web-03? Seeing odd activity.", "agent_id": "malware_analysis", "tool_id": "analyze_macro_code"}
+{"query_text": "Analyst request: scan a sample against local YARA rules focusing on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.", "agent_id": "malware_analysis", "tool_id": "scan_with_yara_rules"}
+{"query_text": "Need to extract and analyze shellcode from a payload related to db-primary \u2014 triage this please.", "agent_id": "malware_analysis", "tool_id": "extract_shellcode"}
+{"query_text": "Analyst request: map sample behaviors to MITRE ATT&CK focusing on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.", "agent_id": "malware_analysis", "tool_id": "map_sample_to_attack"}
+{"query_text": "Quick check \u2014 compute similarity to known samples via imphash on dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.", "agent_id": "malware_analysis", "tool_id": "compare_sample_similarity"}
+{"query_text": "Urgent: flag anomalous DNS responses such as NXDOMAIN spikes involving 172.16.9.3 before we escalate.", "agent_id": "network_analysis", "tool_id": "analyze_dns_response_anomaly"}
+{"query_text": "Please reassemble TCP sessions from a packet capture. Indicator: host k8s-node-14.", "agent_id": "network_analysis", "tool_id": "extract_pcap_sessions"}
+{"query_text": "Analyst request: carve transferred files from a packet capture focusing on dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.", "agent_id": "network_analysis", "tool_id": "extract_files_from_pcap"}
+{"query_text": "Need to map the internal host-to-host connection graph related to k8s-node-14 \u2014 triage this please.", "agent_id": "network_analysis", "tool_id": "map_internal_connections"}
+{"query_text": "Urgent: trace the network path between two endpoints involving 172.16.9.3 before we escalate.", "agent_id": "network_analysis", "tool_id": "trace_network_path"}
+{"query_text": "Urgent: break down traffic by destination geography involving k8s-node-14 before we escalate.", "agent_id": "network_analysis", "tool_id": "analyze_geo_traffic_distribution"}
+{"query_text": "Need to list the highest-volume hosts on a segment related to jumpbox-2 \u2014 triage this please.", "agent_id": "network_analysis", "tool_id": "list_top_talkers"}
+{"query_text": "Can you profile connection durations for a host for host prod-bastion-01? Seeing odd activity.", "agent_id": "network_analysis", "tool_id": "analyze_connection_duration"}
+{"query_text": "Need to detect abnormal bandwidth spikes related to web-03 \u2014 triage this please.", "agent_id": "network_analysis", "tool_id": "detect_bandwidth_spike"}
+{"query_text": "Can you detect DNS tunneling in query patterns for ip 192.0.2.55? Seeing odd activity.", "agent_id": "network_analysis", "tool_id": "detect_dns_tunneling"}
+{"query_text": "Please retrieve historical threat sightings for an IP. Indicator: ip 10.4.2.88.", "agent_id": "threat_intel", "tool_id": "lookup_ip_history"}
+{"query_text": "Analyst request: get the global prevalence of an indicator focusing on jumpbox-2.", "agent_id": "threat_intel", "tool_id": "check_ioc_prevalence"}
+{"query_text": "Analyst request: get the ASN and owning organization for an IP focusing on 192.0.2.55.", "agent_id": "threat_intel", "tool_id": "lookup_ip_asn"}
+{"query_text": "Quick check \u2014 test an indicator against known blocklists on 203.0.113.44.", "agent_id": "threat_intel", "tool_id": "check_blocklist_membership"}
+{"query_text": "Please check if an indicator appears on threat feeds. Indicator: ip 192.0.2.55.", "agent_id": "threat_intel", "tool_id": "check_threat_feed_membership"}
+{"query_text": "Need to summarize the threat context for an indicator set related to db-primary \u2014 triage this please.", "agent_id": "threat_intel", "tool_id": "summarize_threat_context"}
+{"query_text": "Quick check \u2014 get the first-seen date for an indicator on prod-bastion-01.", "agent_id": "threat_intel", "tool_id": "check_ioc_first_seen"}
+{"query_text": "Quick check \u2014 map a hash or indicator to a malware family on eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.", "agent_id": "threat_intel", "tool_id": "lookup_malware_family"}
+{"query_text": "Quick check \u2014 find dark-web mentions of an asset or credential on k8s-node-14.", "agent_id": "threat_intel", "tool_id": "search_dark_web_mentions"}
+{"query_text": "Urgent: retrieve TLS certificate details and history for a host involving prod-bastion-01 before we escalate.", "agent_id": "threat_intel", "tool_id": "lookup_ssl_certificate"}
